@@ -16,3 +16,40 @@ Traditional remote-sensing models often depend on resource-heavy deep learning a
 - **🖥️ Full-Stack Web Dashboard:** Features an interactive geospatial analysis interface with real-time probability charts, coordinate lookups, and visual diagnostics.
 ---
 ## 🏗️ Architecture & Methodology
+
+1. **Data Acquisition & Validation:** Accepts uploaded imagery and applies rule-based heuristic filters plus a trained binary validator (`train_satellite_validator.py`) before running crop classification.
+2. **Feature Engineering (`feature_utils.py`, `ndvi_processor.py`):** Extracts spectral vegetation indices (NDVI, ExG), GLCM texture features, and color histograms.
+3. **Ensemble Inference (`model_train.py`, `app.py`):** Combines Random Forest and AdaBoost predictions stored under `crop-classification-project/models/`.
+
+---
+
+## 📁 Project Structure
+
+```text
+crop-classification-project/
+├── app.py                  # Flask backend API & inference server
+├── feature_utils.py        # Spectral & texture feature extraction
+├── ndvi_processor.py       # Vegetation index computation
+├── model_train.py          # Ensemble model training pipeline
+├── requirements.txt        # Python dependencies
+├── models/                 # Serialized models & metrics JSON
+├── templates/ & static/    # HTML templates and JS/CSS assets
+└── frontend/               # React + TypeScript + Vite dashboard
+```
+
+---
+
+## 🚀 Running Locally
+
+1. Install Python dependencies and start the Flask backend:
+   ```bash
+   cd crop-classification-project
+   pip install -r requirements.txt
+   python app.py
+   ```
+2. (Optional) Start the React dashboard:
+   ```bash
+   cd crop-classification-project/frontend
+   npm install
+   npm run dev
+   ```

@@ -1,0 +1,40 @@
+name: Code & Config Syntax Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Verify Python, JS & Model JSON
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate Python syntax
+        run: |
+          for f in crop-classification-project/*.py; do
+            python3 -m py_compile "$f"
+          done
+
+      - name: Validate JavaScript syntax
+        run: |
+          for f in crop-classification-project/static/js/*.js; do
+            node --check "$f"
+          done
+
+      - name: Validate model metadata JSON
+        run: python3 -c "import json; [json.load(open(p, encoding='utf-8')) for p in ('crop-classification-project/models/metrics.json', 'crop-classification-project/models/validator_meta.json')]"

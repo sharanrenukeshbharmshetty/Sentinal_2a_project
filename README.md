@@ -1,4 +1,7 @@
 # 🌾 DeepCrop AI: Sentinel-2A Satellite Crop Classification Platform
+
+[![Code & Config Syntax Checks](https://github.com/sharanrenukeshbharmshetty/Sentinal_2a_project/actions/workflows/ci.yml/badge.svg)](https://github.com/sharanrenukeshbharmshetty/Sentinal_2a_project/actions/workflows/ci.yml)
+
 > **A Multi-Sensor Ensemble Machine Learning Framework for High-Precision Crop Identification with Heuristic Input Validation.**
 ---
 ## 📌 Overview

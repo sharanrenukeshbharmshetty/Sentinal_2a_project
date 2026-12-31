@@ -56,3 +56,11 @@ crop-classification-project/
    npm install
    npm run dev
    ```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Backend & ML:** Flask, Scikit-Learn, NumPy, OpenCV, Pillow, Flask-CORS, Requests
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Recharts, Mapbox GL
+- **CI Checks:** GitHub Actions (`.github/workflows/ci.yml`) — Python syntax, JS syntax, and model metadata JSON validation

@@ -18,6 +18,30 @@ Traditional remote-sensing models often depend on resource-heavy deep learning a
 - **🌱 Explainable Agro-Intelligence:** Computes chlorophyll density (pseudo-NDVI), structural density, confidence intervals, and seasonal crop insights.
 - **🖥️ Full-Stack Web Dashboard:** Features an interactive geospatial analysis interface with real-time probability charts, coordinate lookups, and visual diagnostics.
 ---
+## ⚙️ How It Works
+
+```mermaid
+flowchart LR
+    A[Upload image] --> B{Rule-based checks}
+    B -- fail --> X[Rejected with a reason]
+    B -- pass --> C{ML validator}
+    C -- fail --> X
+    C -- pass --> D[Extract features]
+    D --> E[Scale + PCA]
+    E --> F[Random Forest + AdaBoost<br/>soft voting]
+    F --> G[Crop, confidence and growing info]
+```
+
+1. **Upload:** The user uploads a PNG, JPG, TIF or BMP image (up to 16 MB) on the Flask `/upload` page, or sends it to `POST /api/predict`.
+2. **Rule-based checks:** The image is tested for size, color variance, saturation, sharpness, edge density, entropy, brightness and greenness. Images that fail, such as blank images or text screenshots, are rejected with a reason.
+3. **ML validator:** A separate Random Forest model estimates whether the image looks like satellite imagery.
+4. **Feature extraction:** The image is resized to 32×32. Color histograms, vegetation indices (pseudo-NDVI and ExG, calculated from RGB), edge, texture and 4×4 grid features are extracted, then scaled and reduced to 120 components with PCA.
+5. **Classification:** Random Forest and AdaBoost each predict **Rice, Wheat, Maize or Cotton**. A soft-voting model averages their probabilities to give the final answer.
+6. **Result:** The page shows the predicted crop, the confidence of each model, and details such as season, soil, weather and management tips.
+
+> **Note:** The models are trained on 12,000 generated images that simulate 15 satellite sensors, not on real field data. The coordinate and global scan features in the React dashboard return simulated demo data.
+
+---
 ## 🏗️ Architecture & Methodology
 
 1. **Data Acquisition & Validation:** Accepts uploaded imagery and applies rule-based heuristic filters plus a trained binary validator (`train_satellite_validator.py`) before running crop classification.
@@ -44,13 +68,25 @@ crop-classification-project/
 
 ## 🚀 Running Locally
 
-1. Install Python dependencies and start the Flask backend:
+1. Install the Python dependencies:
    ```bash
    cd crop-classification-project
    pip install -r requirements.txt
+   ```
+2. Train the models. This is needed once, because the trained `.pkl` files are not stored in the repository:
+   ```bash
+   python model_train.py
+   python train_satellite_validator.py
+   ```
+3. Start the Flask backend, then open http://localhost:5000:
+   ```bash
    python app.py
    ```
-2. (Optional) Start the React dashboard:
+4. (Optional) Create sample images to upload. They are saved in `test_images/`:
+   ```bash
+   python generate_test_images.py
+   ```
+5. (Optional) Start the React dashboard:
    ```bash
    cd crop-classification-project/frontend
    npm install
